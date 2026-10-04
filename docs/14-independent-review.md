@@ -11,3 +11,7 @@ Code written by agent sessions looks clean and plausible; the risk is "plausibly
 Also add free static analysis to the regular check (Detekt + ktlint for Kotlin) so part of what a reviewer finds is caught on every merge.
 
 An outside opinion that sees only a few files will over- and under-estimate (it may claim there is no validation when a validator runs in the check). Weigh such opinions against the whole repository before acting.
+
+## UI/UX review
+
+The same idea for the interface: a context-free reviewer walks the app on an emulator as a new user, with screenshots as evidence, a checklist (value in the first minute, navigation, hierarchy and density, scene readability, feedback and motivation, retention, honest monetisation, accessibility, localisation, states, consistency, competitors) and severities U1–U4 — `templates/INDEPENDENT_UX_REVIEW_PROMPT.md`.
