@@ -22,6 +22,8 @@ One script, run by the PO from outside any repository (so `--delete-branch` neve
 Rules around it:
 
 - **One queue at a time** (a lock directory). Two queues in one worktree produce false failures from locked files; a killed run can leave a build daemon holding files — retry before blaming the code.
+- **Docs-only PRs skip the build** (a path filter in the script): they cannot break it, and the full check costs 7–10 minutes per PR.
+- **Clear the incremental Kotlin cache** in the check worktree before each run; a corrupted cache produces compile errors that are not in the code.
 - **Do not edit the script while it runs** (the shell reads it incrementally).
 - **Take the PR number from the `gh pr create` output**, never guess the next number.
 - **Code before strings.** Any string or translation change makes the localized screenshot baselines of every open PR red. While the Developer's queue is long, hold string PRs, or merge them right after a batch and tell the Developer once.

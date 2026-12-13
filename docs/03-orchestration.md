@@ -21,8 +21,8 @@ The PO session is the hub. It talks to the owner, writes tasks, routes work, mer
 
 There is usually **one emulator** for everyone.
 
-- Before touching it: "May I take the emulator?" → wait for "yes" from the PO → work → "emulator free".
-- The PO keeps the queue: e.g. QA PR #1 → QA PR #2 → Developer manual check.
+- **Take it with an atomic lock, not a message.** Messages between sessions are delivered only after the receiver's turn ends, so "may I?" / "yes" races; we had two collisions. A session takes the device with `mkdir <shared-notes>/emulator.lock` (fails if it exists), writes its name and task to `emulator.lock/owner.txt`, and removes the directory when done. If `mkdir` fails, it does other work and tries later; it never touches the device while someone else holds the lock.
+- The PO may take the lock on behalf of a role and keep the queue: e.g. QA PR #1 → QA PR #2 → Developer manual check.
 - A hung emulator is restarted by its current holder: `adb emu kill` / `adb reboot`; if adb does not answer, kill **by PID only** and relaunch.
 - Leave the device clean: font scale 1.0, TalkBack off, rotation back, the build under test noted.
 
@@ -41,6 +41,14 @@ A PO session's context fills up; the next PO must work the same way without the 
 - **`docs/reports/po-state.md`**: snapshot — where we are, what is merged, what is open per role, what waits for the owner. Update at the end of every work block.
 - **Memory** (agent memory files): one fact per file — owner preferences, environment paths, corrections. Point to the playbook first.
 - **`docs/MECHANICS.md`** (for products with mechanics): every mechanic in plain language for the owner; updated in the same PR as any mechanic change.
+
+## When a session cannot be started
+
+Some environments refuse to start a new session from a turn that a peer message, an automated event or a remote-control client started. Then: propose the session as a card and ask the owner to start it at the desktop, or, for self-contained work with a clear deliverable (a document set, a PR), delegate it to a background sub-agent in its own git worktree and review its PR as usual.
+
+## Review findings are claims
+
+A reviewer's report (independent review, QA, a peer role) is evidence to check, not a list of facts. Before turning a finding into a task the PO confirms it against the code or a reproduction; a wrong claim in a task wastes a developer's turn and can "fix" correct code.
 
 ## Owner-side blockers to surface early
 

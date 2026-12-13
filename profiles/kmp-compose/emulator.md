@@ -2,7 +2,7 @@
 
 ## Lock
 
-One shared emulator: ask the PO, wait for "yes", announce "free". Leave it clean.
+One shared emulator: take it with `mkdir <shared-notes>/emulator.lock` and write your name to `owner.txt` inside; remove the directory when done (`docs/03-orchestration.md`). Leave it clean.
 
 ## adb basics
 

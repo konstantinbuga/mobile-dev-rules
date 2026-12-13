@@ -43,3 +43,12 @@ Without them QA ends up waiting for a rare case to appear by chance and accepts 
 - "Tests are green" for UI — look at it.
 - "It worked on my branch" — check the merged state.
 - "QA accepted the previous commit" — check the commit that will be merged.
+
+## Accepting a fix
+
+A fix is accepted only when it closes the whole problem, not the reproduction from the report.
+
+- **Every path.** For a gate (free limit, paid tier, permission, feature flag) list every caller that can reach the gated flow (`grep` the entry points, the navigation graph) and test each one. A new screen added *by the fix* is a new path.
+- **Process death.** For anything "saved" or "resumed" test three different cases on the device: background and return; the system killing the process (`adb shell am kill <package>` while in background); the user swiping the app away from recents or force-stopping it. They take different code paths on cold start.
+- **Short QA pass before merge** for every serious fix, on a fresh install, with the reproduction steps and the neighbouring flows.
+- **Regression report for a fix batch:** each review finding marked fixed / not fixed with a screenshot, plus new bugs by severity (`templates/FIX_REGRESSION_REPORT.md`).

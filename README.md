@@ -44,7 +44,7 @@ This is the playbook that came out of a real project: a Kotlin Multiplatform + C
 | `jarvis/` | Jarvis — the PO/orchestrator: `JARVIS.md` (operating system), `BOOTSTRAP.md` (first message), `MEMORY_SEED.md` (rules to write into memory) |
 | `roles/*.md` | One page per role, read by that role's session |
 | `profiles/kmp-compose/` | Kotlin Multiplatform + Compose: architecture, code style, testing, accessibility, localisation, tooling, emulator recipes |
-| `templates/` | `CLAUDE.md`, task, bug, ADR, PR, PO state snapshot, mechanics doc, kick-off prompts, project docs skeleton, `merge_local.sh`, `INDEPENDENT_REVIEW_PROMPT.md`, `OWNER_CHECKLIST.md` |
+| `templates/` | `CLAUDE.md`, task, bug, ADR, PR, PO state snapshot, mechanics doc, kick-off prompts, project docs skeleton, `merge_local.sh`, `INDEPENDENT_REVIEW_PROMPT.md`, `INDEPENDENT_UX_REVIEW_PROMPT.md`, `OWNER_CHECKLIST.md`, `ROOT_README.md` (front page for people), `FIX_REGRESSION_REPORT.md` |
 
 ---
 
@@ -59,7 +59,8 @@ This is the playbook that came out of a real project: a Kotlin Multiplatform + C
 7. **Write it down.** Decisions → ADR. State → snapshot file. Lessons → playbook. A new session must reach the same quality without asking.
 8. **Protect the budget.** Money: $0 unless the owner says otherwise — name every service's free tier before using it. Agent usage limits are the real bottleneck: keep sessions busy, but keep a reserve.
 9. **Show, don't reference.** Decisions for the owner come with the images and exact texts in the chat, a recommendation and numbered options.
-10. **Verify domain facts twice.** The canonical text plus an independent official edition; AI reviewers' flags are re-checked against the text.
+10. **A fix closes every path.** A gate is checked at every entry; anything saved survives process death. Fix batches get a regression pass before the release tag.
+11. **Verify domain facts twice.** The canonical text plus an independent official edition; AI reviewers' flags are re-checked against the text.
 
 ---
 
