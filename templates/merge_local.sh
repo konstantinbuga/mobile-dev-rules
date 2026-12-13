@@ -23,6 +23,14 @@ for N in "$@"; do
   [ "$(git -C "$WT" rev-parse HEAD)" = "$("$G" pr view "$N" --repo $R --json headRefOid -q .headRefOid)" ] || { echo "#$N checked-out sha != PR head — stop"; exit 1; }
   head=$(git -C "$WT" rev-parse --short HEAD)
   if ! git -C "$WT" merge-base --is-ancestor origin/main HEAD; then echo "#$N not up to date with main (conflict?) — skip"; continue; fi
+  # docs-only PRs cannot break the build: merge without the full check (DOCS_RE: paths that never reach the build)
+  if [ -z "$(git -C "$WT" diff --name-only origin/main HEAD | grep -Ev "${DOCS_RE:-^(docs/|README\.md$|qa/.*\.md$)}")" ]; then
+    "$G" pr comment "$N" --repo $R --body "Docs-only change at $head: merged without the build." >/dev/null
+    "$G" pr merge "$N" --repo $R --squash --delete-branch 2>&1 | tail -1
+    echo "#$N docs-only $("$G" pr view "$N" --repo $R --json state -q .state)"; continue
+  fi
+  # a reused worktree can keep a corrupted incremental Kotlin cache: clear it (costs a slower compile, saves false failures)
+  find "$WT" -path '*/build/kotlin' -type d -prune -exec rm -rf {} + 2>/dev/null
   # CHECK_CMD: the project's full check (build, tests, screenshot tests, lint, content validator, tool self-tests)
   if (cd "$WT" && eval "${CHECK_CMD:-./gradlew -q check}" > "../ci-$N.log" 2>&1); then
     "$G" pr comment "$N" --repo $R --body "Local check: green at $head merged with main." >/dev/null

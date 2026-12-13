@@ -33,3 +33,9 @@ The owner is a domain expert, not necessarily a developer. They decide; we make 
 - Ask for clicks and accounts once, batched, with exact steps.
 - Prepare builds and documents so the owner can review them in minutes (installable APK, one combined document, screenshots).
 - Keep a plain-language mechanics document (`templates/MECHANICS.md`) so the owner can think about improvements without reading specs.
+
+## Partners and non-developers
+
+- **The root README is the front page for people.** Everyone who is not a developer (owner, partners, a lawyer, a marketer) starts at the repository's front page: links to every guide, plan and decision, the release status and the open questions with who decides each. Nobody should have to browse folders. The PO updates it in the same PR as any new document or decision (`templates/ROOT_README.md`).
+- **A guide for each partner role.** For a data or marketing partner: what the product is, the user journey milestone by milestone (what the user wants, what we want, what counts as success, which event shows it, where it is on screen and in code), the analytics plan, and how to follow the work. Markdown, tables and Mermaid diagrams that GitHub renders; almost no code.
+- **Analytics before the first real users.** The stack, the consent moment and the key funnel events are decided and built before the closed test, not after it: the first users are the first data. If users are often offline (crews at sea, travellers), check how the analytics service treats late events.

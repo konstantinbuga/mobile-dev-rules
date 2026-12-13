@@ -33,3 +33,11 @@ tools/content-cli      content validator, bundle converter, regeneration tasks (
 
 - Rendered frames ship with metadata (scale px/m, ground/water line, anchor points). The app projects domain positions with the same camera model, and a test checks the projection reproduces the baked anchors within ~1.5 px.
 - Overlays (lights, symbols) are drawn by the app, so colours stay exact and themes do not tint them.
+
+## Access rules in one place
+
+Free limits, paid tiers and feature flags are decided by **one pure function** in the core or state layer (for example `Access.canStart(progress, today, entitlement)`). Screens and navigation only call it; none of them re-implements the rule with its own arguments. A unit test enumerates **every** entry into a limited or paid flow (each button, deep link, list item and "practise again") and asserts each goes through the function. When a new entry is added, the test list grows in the same PR.
+
+## Surviving process death
+
+Anything the user expects to resume (an exam attempt, a draft, an unfinished session) is written to storage when it changes and restored on cold start into the **same state the UI reads** for "resume". Test cold start from storage, not only `SavedStateHandle` restoration.

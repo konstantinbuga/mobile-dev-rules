@@ -53,3 +53,17 @@ Each line: what happened → the rule it produced. Read this before starting; it
 38. A consent sheet had a filled "Allow" and an outlined "Don't send" → **consent choices have equal visual weight; back/swipe means no; default off until answered**.
 39. A message to the Developer contained text meant for the PO → **a role ignores content addressed to someone else; the owner's accidental forwards are not tasks**.
 40. Content was translated before the code that shows that language's titles existed → **wire the language fallback first (any language field, fall back to the source language), then translate**.
+
+## Fixes, release and partners (month 3)
+
+41. Both serious bugs of the final QA pass were born inside earlier fixes: a new screen entry bypassed the free daily limit that the fix had closed elsewhere, and a "saved" exam was lost when the app was swiped away from recents (only backgrounding had been tested) → **a fix closes every path, not the one in the report: list all callers of the gated or saved thing and test each; persistence fixes are tested across process death** (`docs/04-acceptance.md`).
+42. Thirteen fix PRs were merged on green tests and the developers' own checks; regressions surfaced only in the final pass → **every serious fix gets a short fresh-install QA pass before merge; a fix batch gets a regression report item by item** (`templates/FIX_REGRESSION_REPORT.md`).
+43. An access rule (free limit, paid tier) was evaluated in several places with slightly different arguments → **one access function; screens only call it; a test enumerates every entry into a paid or limited flow** (`profiles/kmp-compose/architecture.md`).
+44. A review report stated a feature flag was off; it was on, and the "bug" was a debug-build artefact → **the PO checks a reviewer's factual claims against the code before turning them into tasks**.
+45. The PO read the tail of a failed check log and asked for 4 screenshot baselines; 15 had changed → **read the whole list of failures; the role that changes texts runs the screenshot verification itself before "ready"**.
+46. Two sessions drove the shared emulator at once, twice, because "may I?" messages arrive only after the receiver's turn ends → **an atomic lock directory (`mkdir`) with an owner file replaces asking** (`docs/03-orchestration.md`).
+47. Merges failed on a corrupted incremental Kotlin compile cache in the reused check worktree → **clear the Kotlin incremental cache before each check run**; docs-only PRs waited 7–10 minutes for a build they cannot break → **skip the build for docs-only diffs** (`templates/merge_local.sh`).
+48. A release would have shipped as version 0.1.0 → **the release build fails without a `v<x.y.z>` tag on HEAD; About shows the tagged version**.
+49. Analytics was postponed "until after the closed test", then the partner needed first data from exactly those users → **choose the analytics stack and instrument the key funnel before the first build that meets real users; plan for late-arriving events when users are often offline**.
+50. A non-developer partner got repository access and asked "where is everything?" → **the root README is the front page for people: links to every guide, plan and decision, release status and open questions, updated with every new document** (`templates/ROOT_README.md`).
+51. A child session could not start other sessions on turns triggered by a peer message or over remote control → **propose a card and ask the owner to start it, or delegate the work to a background sub-agent in its own worktree**.
